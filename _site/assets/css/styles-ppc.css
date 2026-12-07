@@ -1,3 +1,66 @@
+#skiptocontent a {
+    padding: 10px;
+    font-weight: 600;
+    position: absolute;
+    top: -45px;
+    left: 0px;
+    color: white;
+    border-right: 1px solid white;
+    border-bottom: 1px solid white;
+    border-bottom-right-radius: 8px;
+    background: transparent;
+    -webkit-transition: top 1s ease-out, background 1s linear;
+    transition: top 1s ease-out, background 1s linear;
+    z-index: 100
+}
+
+#skiptocontent a:focus {
+    position: absolute;
+    left: 0px;
+    top: 50px;
+    background: #e52626;
+    outline: 0;
+    -webkit-transition: top 0.1s ease-in, background 0.5s linear;
+    transition: top 0.1s ease-in, background 0.5s linear
+}
+
+.navbar {
+    font-size: 0.875em
+}
+
+.navbar-brand {
+    font-weight: 600;
+    height: auto !important;
+}
+
+.navbar-brand img {
+    height: 20px;
+    float: left;
+    margin-right: 0.75em;
+}
+
+.mobile-logo {
+    font-size: 1.25rem;
+    font-family: "Montserrat";
+    font-weight: 800;
+}
+
+.mobile-logo img {
+    margin-right: 0.75rem;
+}
+
+.mobile-site-title {
+    display: block;
+    width: 100%;
+}
+
+h1.mobile-title.text-cwhite.site-title {
+    font-size: 1rem;
+    margin: 0 .5rem .5rem;
+    display: block;
+}
+
+
 .main-content p, .main-content li:not([class*="col-"]) {
 }
 .feature-card p, .feature-card li {
@@ -96,6 +159,8 @@ h1, .h1 { font-size: 1.8rem; }
 .pgs-banner--sub-landing .pgs-banner__title {
   display:none;
 }
+/* removed 2026-11-02 jdb to fix Campaign Page + Dallas - Campaign Header layout
+
 @media screen and (max-width: 767px) {
   .pgs-banner--sub-landing .pgs-banner__title {
     display:block;
@@ -108,12 +173,11 @@ h1, .h1 { font-size: 1.8rem; }
     position: absolute;
     background-color: rgba(0,30,73,0.8);
     border-top: 2px solid #000;
-    /*background: #001E49;*/
   }
   .pgs-banner__h1 .logo-bar-slot__img {
     display:none;
   }
-}
+} */
 
 .pgs-banner--sub-landing, .pgs-banner--sub-landing .pgs-banner__image {
     min-height: 25em;
