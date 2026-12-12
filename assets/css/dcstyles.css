@@ -771,20 +771,20 @@ footer a:not(.button):hover, footer a:not(.button):focus {
   margin-bottom: 0
 }
 
-#l-footer__cta .bg-cprimary a.button.bg-cwhite {
-    color: var(-color-primary);
+#l-footer__cta.bg-cprimary a.button.bg-cwhite {
+    color: var(--color-primary);
 }
 
-#l-footer__cta .bg-csecondary a.button.bg-cwhite {
+#l-footer__cta.bg-csecondary a.button.bg-cwhite {
     color: var(--color-secondary);
 }
 
-#l-footer__cta .bg-csecondary-dk a.button.bg-cwhite {
+#l-footer__cta.bg-csecondary-dk a.button.bg-cwhite {
     color: var(--color-red-dark);
 }
 
-#l-footer__cta .bg-cprimary-dk a.button.bg-cwhite {
-    color: var(-color-blue-dark);
+#l-footer__cta.bg-cprimary-dk a.button.bg-cwhite {
+    color: var(--color-blue-dark);
 }
 
 #l-footer__cta .l-footer__cta__headline {
@@ -1412,7 +1412,7 @@ section.pgs-banner {
 
 .pgs-banner, .pgs-banner__image, .pgs-banner--double .pgs-banner__image {
   background-size: cover;
-  background-position: left center;
+  background-position: center;
   background-color: var(--color-blue-dark);
 }
 
@@ -3500,7 +3500,7 @@ ul.pgs-program-card__meta {
   padding: 2em 2em 0;
   font-size: .875em;
   border-radius: 4px;
-  border-bottom: 4px solid var(--color-primary);
+  border-bottom: 1px solid var(--color-primary);
   background-color: #e5e2d6;
   margin-bottom: 2rem
 }
@@ -3524,6 +3524,14 @@ ul.pgs-program-card__meta {
   border-radius: 0px;
   padding: 1em 0 0;
   margin-top: 0
+}
+
+.nested-body {
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.nested-body .pgs-dept-card.pgs-dept-card--quiet {
+  border-bottom: 1px solid var(--color-grey-05);
 }
 
 .pgs-dept-card h2.pgs-dept-card__title, .pgs-dept-card h3.pgs-dept-card__title, .pgs-dept-card h5.pgs-dept-card__title {
@@ -4171,10 +4179,18 @@ a span.pgs-action-quiet-link-t4,
   margin-right: 2rem;
 }
 
+.pgs-action-link-list--center .fa-li {
+  position: static;
+  display: inline-block;
+  width: auto;
+  /* margin-right: .5rem; */
+}
+
 @media (max-width: 767px) {
   ul:has(.list-inline) .pgs-action-link-t4 {
       display: block;
   }
+
 }
 
 /* TinyMCE adds chevron via CSS */
@@ -4314,6 +4330,7 @@ ul:has(li[style*="center"]) {
 
 .t4-org-card ul.pgs-action-link-list.fa-ul.pgs-action-link-default {
     margin-left: 2rem;
+    margin-right: 2rem;
 }
 
 /* End Action Links */
@@ -6635,6 +6652,38 @@ img.width-200 {
   column-gap: 2.5rem;
 }
 
+/* Tablet: max 2 columns */
+@media (max-width: 991.98px) {
+  .list-col-count-3,
+  .col-count-3,
+  ul:has(.list-col-count-3),
+  ol:has(.list-col-count-3),
+  .list-col-count-4,
+  .col-count-4,
+  ul:has(.list-col-count-4),
+  ol:has(.list-col-count-4) {
+    column-count: 2;
+  }
+}
+
+/* Mobile: single column */
+@media (max-width: 767.98px) {
+  .list-col-count-2,
+  .col-count-2,
+  ul:has(.list-col-count-2),
+  ol:has(.list-col-count-2),
+  .list-col-count-3,
+  .col-count-3,
+  ul:has(.list-col-count-3),
+  ol:has(.list-col-count-3),
+  .list-col-count-4,
+  .col-count-4,
+  ul:has(.list-col-count-4),
+  ol:has(.list-col-count-4) {
+    column-count: 1;
+  }
+}
+
 .col-count-2 li, .col-count-3 li, .col-count-4 li, .list-col-count-2 li, .list-col-count-3 li, .list-col-count-4 li {
   /*  display: inline-block; removed 2025-07-19 jdb to fix alignment issue in the footer */
 }
@@ -6970,13 +7019,25 @@ a:hover>img.shadow-hover {
     display: block
   }
 
+  ul.list-inline.pgs-action-link-list--center {
+    padding-left: 0;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  ul.list-inline.pgs-action-link-list--center > li {
+    display: block;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .pgs-grand-dropdown .dropdown-menu {
     position: relative;
     float: none
   }
 
   .pgs-action-link-list--center {
-    text-align: left
+    text-align: center
   }
 
   .pgs-org-card__body {
@@ -8166,7 +8227,7 @@ a.grand-button.csecondary-md:hover, a.grand-button.csecondary-md:focus, a.grand-
 }
 
 .text-cwhite, .cwhite-font {
-  color: #fff !important
+  color: var(--color-text-on-dark) !important;
 }
 
 .border-cwhite, .cwhite-border {
@@ -8179,7 +8240,7 @@ a.button.bg-cwhite:hover, a.grand-button.bg-cwhite:focus, a.grand-button.bg-cwhi
 
 .bg-cblack, .bg-cblack a:not(.button):not([class^="button-"]), .cblack {
   background-color: var(--color-black);
-  color: #fff
+  color: var(--color-text-on-dark);
 }
 
 .text-cblack, .cblack-font {
@@ -9500,6 +9561,18 @@ Video Embed
 }
 }
 
+/*
+**************************************************
+Two Column Content Wide
+**************************************************
+ */
+
+@media screen and (max-width: 769px) {
+.two-col-content-wide .col-md-5, .two-col-content-wide .col-md-7, .two-col-content-wide .col-md-4, .two-col-content-wide .col-md-8 {
+    padding: 1.5rem;
+}
+}
+
 .content-image-image, .content-image-text {
   padding:2em;
 }
@@ -9525,6 +9598,8 @@ Video Embed
   height: 100%;
   object-fit: cover;
 }
+
+/* End Two Column Content Wide */
 
 .news-search-thumbnail {
     aspect-ratio: 3 / 2;
