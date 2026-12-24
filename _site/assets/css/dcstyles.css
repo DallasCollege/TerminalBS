@@ -258,6 +258,7 @@ img {
 #l-header-desktop a, #l-header-kiosk a {
   text-decoration: none;
   color: var(--color-grey-80);
+}
 
 #l-header-desktop ul, #l-header-mobile ul, #l-header-kiosk ul {
   list-style: none;
